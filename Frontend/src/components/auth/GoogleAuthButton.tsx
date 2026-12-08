@@ -49,7 +49,10 @@ export default function GoogleAuthButton({ role }: GoogleAuthButtonProps) {
     }
   };
 
+  // GSI only accepts a pixel width (max 400), not "100%"; center it in its container instead.
   return (
-    <GoogleLogin onSuccess={handleSuccess} onError={() => push('Google sign-in failed', 'error')} width="100%" />
+    <div className="flex justify-center">
+      <GoogleLogin onSuccess={handleSuccess} onError={() => push('Google sign-in failed', 'error')} width={320} />
+    </div>
   );
 }
